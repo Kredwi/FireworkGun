@@ -35,8 +35,8 @@ jobs:
       - name: Collect shaded jars
         run: |
           mkdir -p artifacts
-          cp Bukkit/target/Bukkit-*.jar   artifacts/ 2>/dev/null || true
-          cp Nukkit/target/Nukkit-*.jar   artifacts/ 2>/dev/null || true
+          cp Bukkit/target/FireworkGun-bukkit-*.jar artifacts/ 2>/dev/null || true
+          cp Nukkit/target/FireworkGun-nukkit-*.jar artifacts/ 2>/dev/null || true
           rm -f artifacts/original-*.jar
           ls -la artifacts
 
