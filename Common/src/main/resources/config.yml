@@ -1,0 +1,23 @@
+# FireworkGun configuration
+version: 1
+
+# Display name applied to the gun item after /fireworkgun
+item-name: "&6&lFireworkGun"
+
+# Minimum launch speed (blocks/tick)
+min-launch-speed: 0.5
+
+# Speed bonus per firework power level (0..3)
+speed-per-light-level: 0.25
+
+# Cooldown between shots, in MILLISECONDS
+cooldown-time: 300
+
+messages:
+  firework-success-created: "&aFirework successfully created!"
+  permission-not: "&cYou don't have permission to do that!"
+  command-only-for-player: "&cThis command can only be used by a player!"
+  is-not-firework: "&eThe item in your hand is not a firework rocket!"
+  # %s = remaining time in milliseconds
+  cooldown-message: "&eCooldown: &c%s&ems"
+  plugin-successfully-reloaded: "&aPlugin successfully reloaded!"

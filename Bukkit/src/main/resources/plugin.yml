@@ -1,0 +1,21 @@
+name: ${project.name}
+version: ${project.version}
+main: ru.kredwi.fireworkgun.FirewallGun
+api-version: "1.13"
+authors: [ Kredwi ]
+description: ${project.description}
+website: https://github.com/Kredwi/FirewollGun
+prefix: FireworkGun
+
+commands:
+  fireworkgun:
+    description: Convert the firework rocket in your hand into a firework gun.
+    usage: /fireworkgun
+    permission: firewallgun.create
+    permission-message: You don't have permission to use this command.
+    aliases: [ fwg ]
+
+permissions:
+  firewallgun.create:
+    description: Allows creating a firework gun from a firework rocket.
+    default: op

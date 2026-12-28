@@ -1,0 +1,47 @@
+name: Build Pull Request Artifacts
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prbuild-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build with Maven
+        run: mvn -B -ntp clean package
+
+      - name: Collect shaded jars
+        run: |
+          mkdir -p artifacts
+          cp Bukkit/target/Bukkit-*.jar   artifacts/ 2>/dev/null || true
+          cp Nukkit/target/Nukkit-*.jar   artifacts/ 2>/dev/null || true
+          rm -f artifacts/original-*.jar
+          ls -la artifacts
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-artifacts-${{ github.event.pull_request.number }}
+          path: artifacts/*.jar
+          if-no-files-found: error
+          retention-days: 7

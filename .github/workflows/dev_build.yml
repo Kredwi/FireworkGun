@@ -1,0 +1,51 @@
+name: Publish Development Build
+
+on:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: write
+
+concurrency:
+  group: devbuild-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build with Maven
+        run: mvn -B -ntp clean package
+
+      - name: Collect shaded jars
+        run: |
+          mkdir -p artifacts
+          cp Bukkit/target/Bukkit-*.jar   artifacts/ 2>/dev/null || true
+          cp Nukkit/target/Nukkit-*.jar   artifacts/ 2>/dev/null || true
+          rm -f artifacts/original-*.jar
+          ls -la artifacts
+
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag_name: dev-${{ github.run_number }}-${{ github.sha }}
+          name: Dev Build
+          prerelease: true
+          generate_release_notes: true
+          files: artifacts/*.jar
