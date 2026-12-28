@@ -48,7 +48,7 @@
     </dependencies>
 
     <build>
-        <finalName>${project.name}-bukkit-${project.version}</finalName>
+        <finalName>${project.name}-nukkit-${project.version}</finalName>
         <resources>
             <resource>
                 <directory>src/main/resources</directory>
