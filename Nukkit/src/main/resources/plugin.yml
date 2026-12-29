@@ -8,11 +8,17 @@ description: ${project.description}
 commands:
   fireworkgun:
     description: Convert the firework rocket in your hand into a firework gun.
+    permission: firewallgun.use
+    permission-message: You don't have permission to use this command.
     usage: /fireworkgun
-    permission: firewallgun.create
     aliases: [ fwg ]
 
 permissions:
+  firewallgun.use:
+    description: Allows creating a firework gun from a firework rocket.
+    children:
+      - firewallgun.create
+      - firewallgun.reload
   firewallgun.create:
     description: Allows creating a firework gun from a firework rocket.
     default: op

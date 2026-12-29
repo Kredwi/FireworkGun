@@ -11,11 +11,19 @@ commands:
   fireworkgun:
     description: Convert the firework rocket in your hand into a firework gun.
     usage: /fireworkgun
-    permission: firewallgun.create
+    permission: firewallgun.use
     permission-message: You don't have permission to use this command.
     aliases: [ fwg ]
 
 permissions:
+  firewallgun.use:
+    description: Allows creating a firework gun from a firework rocket.
+    children:
+      - firewallgun.create
+      - firewallgun.reload
   firewallgun.create:
     description: Allows creating a firework gun from a firework rocket.
+    default: op
+  firewallgun.reload:
+    description: Allows reloading the plugin configuration.
     default: op
